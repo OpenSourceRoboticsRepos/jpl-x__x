@@ -147,7 +147,8 @@ differently (an estimated average), so it cannot be compared directly.
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2022/repos/jpl-x__x
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/jpl-x__x.git
+cd jpl-x__x
 docker/fetch_data.sh /data/ecervera/replication_scratch/jpl-x__x/data    # then the rosbag reindex line it prints
 docker build --progress=plain -t osrr/jpl-x__x:demo .
 docker run --rm --cpus=3 --name osrr_xctio -e ROS_DOMAIN_ID=286 \
