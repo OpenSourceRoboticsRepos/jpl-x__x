@@ -1,0 +1,26 @@
+<!-- Collaborative thermal-inertial odometry (x_multi_agent_ros) on the Mars Yard bag, headless.
+     uav0:=1 uav1:=0 / uav0:=0 uav1:=1 -> one agent alone (no partner: "independent" agent, same binary)
+     uav0:=1 uav1:=1 -> UAV0 + UAV1 exchanging RequestUAV / MessageUAV (the paper's method) -->
+<launch>
+  <arg name="uav0" default="1"/>
+  <arg name="uav1" default="1"/>
+  <arg name="uav0_override" default="0"/>
+  <arg name="voc" default="/src/x_multi_agent/Vocabulary/thermal_voc_3_4_dbow3_calib.yaml"/>
+
+  <group ns="UAV0" if="$(arg uav0)">
+    <node pkg="x_vio_ros" type="x_vio_ros" name="x_vio" clear_params="true" output="screen">
+      <param name="tf_prefix" value="UAV0_tf" />
+      <rosparam file="$(find x_vio_ros)/UAV0_params_thermal.yaml"/>
+      <param name="vocabulary_path" value="$(arg voc)"/>
+      <rosparam file="/docker/uav0_alt.yaml" if="$(arg uav0_override)"/>
+    </node>
+  </group>
+
+  <group ns="UAV1" if="$(arg uav1)">
+    <node pkg="x_vio_ros" type="x_vio_ros" name="x_vio" clear_params="true" output="screen">
+      <param name="tf_prefix" value="UAV1_tf" />
+      <rosparam file="$(find x_vio_ros)/UAV1_params_thermal.yaml"/>
+      <param name="vocabulary_path" value="$(arg voc)"/>
+    </node>
+  </group>
+</launch>

@@ -1,0 +1,8 @@
+# OPTIONAL (not upstream): UAV0 with the photometric-tracker / depth-prior values that the released
+# UAV1_params_thermal.yaml uses. With the released UAV0 values UAV0 diverges on our runs.
+# Enabled with -e UAV0_OVERRIDE=1.
+epsilon_gap: 0.5
+win_size_w_photo: 3
+win_size_h_photo: 3
+rho_0: 0.60
+sigma_rho_0: 0.3
